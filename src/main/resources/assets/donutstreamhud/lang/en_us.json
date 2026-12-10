@@ -1,0 +1,8 @@
+{
+  "donutstreamhud.config.title": "Donut Stream HUD Settings",
+  "donutstreamhud.config.twitch": "Twitch username",
+  "donutstreamhud.config.youtube": "YouTube channel or live URL",
+  "donutstreamhud.config.refresh": "Refresh every (seconds, min 15)",
+  "donutstreamhud.config.x": "HUD X",
+  "donutstreamhud.config.y": "HUD Y"
+}
