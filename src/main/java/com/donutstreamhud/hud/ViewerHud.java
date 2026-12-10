@@ -6,12 +6,11 @@ import com.donutstreamhud.stream.ViewerTracker.Result;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 import java.util.ArrayList;
 import java.util.List;
 
-/** Draws the viewer counts in the corner of the screen. */
 public final class ViewerHud {
     private static final int TWITCH_PURPLE = 0xFF9146FF;
     private static final int YOUTUBE_RED = 0xFFFF3B3B;
@@ -23,10 +22,10 @@ public final class ViewerHud {
 
     private record Line(String label, int labelColor, String value, int valueColor) {}
 
-    public static void render(GuiGraphics g, DeltaTracker delta) {
+    public static void render(GuiGraphicsExtractor g, DeltaTracker delta) {
         HudConfig cfg = HudConfig.INSTANCE;
         Minecraft mc = Minecraft.getInstance();
-        if (!cfg.enabled || mc.options.hideGui) return;
+        if (!cfg.enabled) return;
 
         List<Line> lines = new ArrayList<>();
         if (cfg.showTwitch && !cfg.twitchUsername.isEmpty()) {
@@ -51,15 +50,15 @@ public final class ViewerHud {
         }
         for (Line l : lines) {
             String label = l.label + ": ";
-            g.drawString(font, label, x, y, l.labelColor, true);
-            g.drawString(font, l.value, x + font.width(label), y, l.valueColor, true);
+            g.text(font, label, x, y, l.labelColor, true);
+            g.text(font, l.value, x + font.width(label), y, l.valueColor, true);
             y += lineH;
         }
     }
 
     private static void addLine(List<Line> out, String name, int color, Result r, boolean showOffline) {
         switch (r.status()) {
-            case LIVE -> out.add(new Line(name, color, "● " + format(r.viewers()) + " watching", WHITE));
+            case LIVE -> out.add(new Line(name, color, "\u25CF " + format(r.viewers()) + " watching", WHITE));
             case OFFLINE -> { if (showOffline) out.add(new Line(name, color, "Offline", GRAY)); }
             case LOADING -> out.add(new Line(name, color, "...", GRAY));
             case ERROR -> { if (showOffline) out.add(new Line(name, color, "Can't reach", GRAY)); }
