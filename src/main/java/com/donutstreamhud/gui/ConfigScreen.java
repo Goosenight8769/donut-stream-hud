@@ -102,7 +102,7 @@ public class ConfigScreen extends Screen {
         EditBox box = new EditBox(this.font, x, y, w, 18, Component.empty());
         box.setMaxLength(5);
         box.setValue(Integer.toString(value));
-        box.setFilter(s -> s.isEmpty() || s.matches("\\d{0,5}"));
+        
         addRenderableWidget(box);
         return box;
     }
